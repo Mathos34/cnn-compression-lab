@@ -1,0 +1,5 @@
+torch>=2.2.0,<2.6.0
+torchvision>=0.17,<0.22
+numpy>=1.26
+matplotlib>=3.8
+tqdm>=4.66
