@@ -7,7 +7,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn as nn
 
 from src.compress import magnitude_prune_filters, model_size_mb, quantize_dynamic_int8
 from src.data import get_loaders
@@ -98,7 +97,9 @@ def main() -> None:
                 t_logits = teacher(x)
             s_logits = student(x)
             loss = distillation_loss(s_logits, t_logits, y, T=args.T_kd, alpha=args.alpha_kd)
-            opt_s.zero_grad(); loss.backward(); opt_s.step()
+            opt_s.zero_grad()
+            loss.backward()
+            opt_s.step()
         baseline_loss = train_one_epoch(student_baseline, train_loader, opt_b)
         s_acc = evaluate(student, test_loader)
         b_acc = evaluate(student_baseline, test_loader)

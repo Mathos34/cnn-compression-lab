@@ -54,7 +54,7 @@ def main():
                         .replace(" (fp32)", "\n(fp32)") for n in names], fontsize=8)
     ax.set_ylabel("Inference latency (ms, batch=1)")
     ax.set_title("Latency on CPU")
-    for b, v in zip(bars, lats):
+    for b, v in zip(bars, lats, strict=False):
         ax.text(b.get_x() + b.get_width()/2, v + max(lats) * 0.02, f"{v:.2f}",
                 ha="center", fontsize=9)
     ax.grid(axis="y", alpha=0.3)
